@@ -1,0 +1,241 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lora:wght@400;500&display=swap');
+
+:root {
+  --coksu: #a67b5b;
+  --coksu-tua: #6f4e37;
+  --coklat-gelap: #3e2a1e;
+  --krem: #f5ebe0;
+  --emas: #c9a45c;
+
+  /* Bendera ulang tahun (segitiga warna-warni, diulang ke samping) */
+  --bendera: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='50'%3E%3Cpolygon points='0,0 40,0 20,45' fill='%23c0392b'/%3E%3Cpolygon points='40,0 80,0 60,45' fill='%23c9a45c'/%3E%3Cpolygon points='80,0 120,0 100,45' fill='%23f5ebe0'/%3E%3Cpolygon points='120,0 160,0 140,45' fill='%234a90a4'/%3E%3C/svg%3E");
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: 'Lora', Georgia, serif;
+  color: var(--coklat-gelap);
+  text-align: center;
+  line-height: 1.8;
+  background-color: var(--coksu);
+  background-image: linear-gradient(180deg, var(--coksu) 0%, var(--coksu-tua) 100%);
+  background-attachment: fixed;
+}
+
+/* Gambar Toy Story milikmu: assets/image/toystory.png (pojok kanan bawah) */
+body::after {
+  content: "";
+  position: fixed;
+  right: 8px;
+  bottom: 0;
+  width: 140px;
+  height: 160px;
+  background: url('assets/image/toystory.png') no-repeat right bottom / contain;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* ===== Header + bendera ===== */
+header {
+  position: relative;
+  padding: 80px 16px 30px;
+  color: var(--krem);
+}
+
+header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50px;
+  background: var(--bendera) repeat-x left top;
+}
+
+h1 {
+  margin: 0 0 22px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.7rem, 6vw, 2.8rem);
+  letter-spacing: 1px;
+  color: var(--krem);
+  text-shadow: 0 3px 10px rgba(0,0,0,.35);
+}
+
+header img {
+  box-shadow: 0 10px 28px rgba(0,0,0,.45);
+}
+
+/* ===== Menu ===== */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--coklat-gelap);
+  box-shadow: 0 6px 16px rgba(0,0,0,.3);
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 10px;
+}
+
+nav a {
+  display: inline-block;
+  padding: 5px 16px;
+  color: var(--krem);
+  text-decoration: none;
+  font-weight: 500;
+  border-radius: 999px;
+  transition: background .2s, color .2s;
+}
+
+nav a:hover,
+nav a:focus-visible {
+  background: var(--emas);
+  color: var(--coklat-gelap);
+  outline: none;
+}
+
+/* ===== Section kartu krem ===== */
+section {
+  position: relative;
+  max-width: 800px;
+  margin: 32px auto;
+  padding: 44px 26px 32px;
+  background: var(--krem);
+  border-radius: 18px;
+  box-shadow: 0 14px 34px rgba(0,0,0,.35);
+}
+
+/* Bendera kecil di atas tiap kartu */
+section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 18px;
+  right: 18px;
+  height: 22px;
+  background: var(--bendera) repeat-x left top / 80px auto;
+}
+
+section h2 {
+  margin: 0 0 18px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.7rem;
+  color: var(--coksu-tua);
+}
+
+section p { margin: 0 0 14px; }
+
+#about p,
+#profile p { text-align: left; }
+
+#about img {
+  display: block;
+  max-width: 100%;
+  margin: 0 auto 20px;
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(0,0,0,.3);
+}
+
+/* ===== Gallery & Video ===== */
+#gallery ul,
+#video ul {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+}
+
+#gallery figure,
+#video figure {
+  margin: 0;
+  padding: 8px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 6px 16px rgba(0,0,0,.25);
+  transition: transform .25s;
+}
+
+#gallery li:nth-child(odd) figure  { transform: rotate(-1.5deg); }
+#gallery li:nth-child(even) figure { transform: rotate(1.5deg); }
+#gallery figure:hover,
+#video figure:hover { transform: translateY(-5px) rotate(0); }
+
+#gallery img,
+#video video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+/* ===== Layar kunci ===== */
+#kunci {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background-color: var(--coksu-tua);
+  background-image: linear-gradient(180deg, var(--coksu) 0%, var(--coklat-gelap) 100%);
+}
+
+#kunci::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50px;
+  background: var(--bendera) repeat-x left top;
+}
+
+#kunci.hilang { display: none; }
+
+.kotak-kunci {
+  width: 100%;
+  max-width: 360px;
+  padding: 30px 24px;
+  background: var(--krem);
+  border-radius: 18px;
+  box-shadow: 0 14px 34px rgba(0,0,0,.4);
+  text-align: center;
+}
+
+.kotak-kunci h2 {
+  margin: 0 0 6px;
+  font-family: 'Playfair Display', Georgia, serif;
+  color: var(--coksu-tua);
+}
+
+.kotak-kunci p { margin: 0 0 14px; }
+
+.kotak-kunci input {
+  width: 100%;
+  padding: 11px 12px;
+  margin-bottom: 12px;
+  font: inherit;
+  text-align: center;
+  border: none;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,.18);
+}
+
+.kotak-kunci input:focus-visible {
+  outline: none;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,.18), 0 0 0
